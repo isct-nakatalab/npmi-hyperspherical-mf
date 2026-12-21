@@ -136,9 +136,15 @@ You can test and reproduce our experiments using the public dataset [M5 Forecast
 | Observed pairs | 30,490 |
 | Observation density | 1.000 |
 | Store side information dim (`p`) | 13 (3-dim state one-hot + 10-dim dept/category sales share from training products) |
-| Product side information dim (`q`) | 11 (category and department one-hot vectors) |
+| Product side information dim (`q`) | 11 (7-dim dept one-hot + 3-dim category one-hot + 1-dim avg sell price) |
 
-Place the raw data in `data/m5/raw/` and run the preprocessing script to generate the matrix files (`R`, `R_NPMI`, `mask`, `X_U`, `X_V`) and the product split file (`data_split.parquet`). If you use your own retail POS data, you can train and evaluate in the same way by preparing preprocessed files in the same format.
+Place the raw data (`sales_train_evaluation.csv`, `sell_prices.csv`) in `data/m5/raw/` and run the preprocessing script to generate the matrix files (`R.csv`, `X.csv`, `B.csv`, `npmi_matrix.pt`, `mask.pt`) and the product split file (`data_split.parquet`):
+
+```bash
+uv run python scripts/preprocess_m5.py
+```
+
+If you use your own retail POS data, you can train and evaluate in the same way by preparing preprocessed files in the same format.
 
 ---
 

@@ -136,9 +136,15 @@ npmi-hyperspherical-mf/
 | 観測ペア数 | 30,490 |
 | 観測密度 | 1.000 |
 | 店舗補助情報次元 (`p`) | 13 (所在州 one-hot 3 次元 + 学習列の部門・カテゴリ別販売シェア 10 次元) |
-| 商品補助情報次元 (`q`) | 11 (カテゴリ・部門の one-hot ベクトル) |
+| 商品補助情報次元 (`q`) | 11 (部門 one-hot 7 次元 + カテゴリ one-hot 3 次元 + 平均価格 1 次元) |
 
-元データを `data/m5/raw/` に配置して前処理スクリプトを実行することで，学習に必要な行列ファイル (`R`, `R_NPMI`, `mask`, `X_U`, `X_V`) と商品分割ファイル (`data_split.parquet`) を生成できます．独自の小売 POS データを用いる場合も，同一フォーマットの前処理済みファイルを準備することでそのまま学習・評価が可能です．
+元データ (`sales_train_evaluation.csv`, `sell_prices.csv`) を `data/m5/raw/` に配置して前処理スクリプトを実行することで，学習に必要な行列ファイル (`R.csv`, `X.csv`, `B.csv`, `npmi_matrix.pt`, `mask.pt`) と商品分割ファイル (`data_split.parquet`) を生成できます．
+
+```bash
+uv run python scripts/preprocess_m5.py
+```
+
+独自の小売 POS データを用いる場合も，同一フォーマットの前処理済みファイルを準備することでそのまま学習・評価が可能です．
 
 ---
 

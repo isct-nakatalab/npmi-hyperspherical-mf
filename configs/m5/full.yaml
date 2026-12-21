@@ -1,0 +1,27 @@
+# 提案手法 (Full): NPMI + 単位 L2 ノルム制約 + 補助情報エンコーダ
+condition: "Full"
+model_class: "NPMISphereModel"
+
+use_npmi: true
+use_l2_norm: true
+use_side_info: true
+encoder_mode: "hard"
+weight_decay: 1.0e-4
+
+data:
+  version: "m5"
+  data_dir: "data/m5/processed"
+
+model:
+  embedding_dim: 32
+  mlp_hidden_dim: 64
+
+train:
+  epochs: 100000
+  lr: 0.001
+  grad_clip_norm: 1.0
+  warmup_epochs: 50
+  early_stopping_patience: 500
+  lr_scheduler_patience: 100
+  lr_scheduler_factor: 0.5
+  verbose: 500

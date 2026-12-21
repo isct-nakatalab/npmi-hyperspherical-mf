@@ -1,0 +1,25 @@
+# DropoutNet ベースライン (M5 Walmart 用)
+baseline: "dropoutnet"
+condition: "DropoutNet"
+
+data:
+  version: "m5"
+  data_dir: "data/m5/processed"
+  input: "npmi"
+
+model:
+  embedding_dim: 32
+  hidden_dim: 128
+  dropout_rate: 0.5
+
+train:
+  epochs: 100000
+  lr: 0.001
+  weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+  warmup_epochs: 50
+  early_stopping_patience: 500
+  lr_scheduler_patience: 100
+  lr_scheduler_factor: 0.5
+  lr_scheduler_min_lr: 1.0e-6
+  verbose: 500

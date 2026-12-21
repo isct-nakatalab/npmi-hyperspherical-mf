@@ -1,0 +1,11 @@
+# StoreMean ベースライン (店舗行平均, rank-1, 学習不要)
+baseline: "store_mean"
+condition: "StoreMean"
+
+data:
+  version: "m5"
+  data_dir: "data/m5/processed"
+  input: "npmi"
+
+model: {}
+train: {}
